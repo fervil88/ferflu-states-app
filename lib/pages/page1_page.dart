@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_states_app/models/user.dart';
+import 'package:flutter_states_app/services/user_service.dart';
 
 class Page1Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Page 1')),
-      body: InfoWidget(),
+      body: StreamBuilder(
+        stream: userService.userStreamController,
+        builder: (context, AsyncSnapshot<User> snapshot) {
+          return snapshot.hasData
+              ? InfoUser(user: userService.user)
+              : Center(child: Text('Nothing'));
+        },
+      ),
       floatingActionButton: FloatingActionButton(
         child: Icon(Icons.accessibility_new),
         onPressed: () {
@@ -16,8 +25,10 @@ class Page1Page extends StatelessWidget {
   }
 }
 
-class InfoWidget extends StatelessWidget {
-  const InfoWidget({super.key});
+class InfoUser extends StatelessWidget {
+  const InfoUser({super.key, this.user});
+
+  final User? user;
 
   @override
   Widget build(BuildContext context) {
@@ -33,8 +44,8 @@ class InfoWidget extends StatelessWidget {
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           Divider(),
-          ListTile(title: Text('Name:')),
-          ListTile(title: Text('Age:')),
+          ListTile(title: Text('Name: ${user?.name}')),
+          ListTile(title: Text('Age: ${user?.age}')),
 
           Text(
             'Jobs',
