@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_states_app/bloc/user/user_cubit.dart';
+import 'package:flutter_states_app/models/user.dart';
 
 class Page2Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final userCubit = context.read<UserCubit>();
+
     return Scaffold(
       appBar: AppBar(title: Text('Page 2')),
       body: Center(
@@ -10,7 +15,10 @@ class Page2Page extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                final user = User(name: 'Fer', age: 60, jobs: []);
+                userCubit.selectUser(user);
+              },
               color: Colors.blue,
               child: const Text(
                 'Set users',
@@ -19,7 +27,9 @@ class Page2Page extends StatelessWidget {
             ),
 
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                userCubit.setAge(30);
+              },
               color: Colors.blue,
               child: const Text(
                 'Change age',
@@ -28,7 +38,9 @@ class Page2Page extends StatelessWidget {
             ),
 
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                userCubit.addJobs();
+              },
               color: Colors.blue,
               child: const Text(
                 'Add job',
