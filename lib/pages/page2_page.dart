@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_states_app/controllers/user_controller.dart';
+import 'package:flutter_states_app/models/user.dart';
+import 'package:get/get.dart';
 
 class Page2Page extends StatelessWidget {
+  final userController = Get.find<UserController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -10,7 +14,11 @@ class Page2Page extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                User newUser = User(name: 'Fer', age: 37, jobs: ['Full stack']);
+                userController.setUser(newUser);
+                Get.snackbar("User set", '');
+              },
               color: Colors.blue,
               child: const Text(
                 'Set users',
@@ -19,7 +27,10 @@ class Page2Page extends StatelessWidget {
             ),
 
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                userController.changeAge(1000);
+                Get.snackbar("Age changed", '');
+              },
               color: Colors.blue,
               child: const Text(
                 'Change age',
@@ -28,7 +39,10 @@ class Page2Page extends StatelessWidget {
             ),
 
             MaterialButton(
-              onPressed: () {},
+              onPressed: () {
+                userController.addJob('Job #${userController.jobsCount + 1}');
+                Get.snackbar("Job added", '');
+              },
               color: Colors.blue,
               child: const Text(
                 'Add job',
